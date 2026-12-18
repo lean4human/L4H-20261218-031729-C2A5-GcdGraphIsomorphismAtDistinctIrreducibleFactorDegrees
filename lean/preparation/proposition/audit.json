@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Monicity excludes the zero polynomial, whose quotient over a finite field would be infinite. The nonunit clause excludes the constant polynomial one.",
+      "clause": "field-and-modulus",
+      "conclusion": "The graph pair uses this single chosen modulus. The conclusion is conditional on its hypotheses and the hypotheses on the two divisor sets.",
+      "definitions": "A monic polynomial has leading coefficient one. Over a field the units of the polynomial ring are precisely its nonzero constants.",
+      "dependencies": "The polynomial ring over the field, the Field and Finite instances, and the Monic and IsUnit predicates suffice to state the clause.",
+      "hypotheses": "Monicity and the nonunit condition reproduce the normalized form of the paper's nonunit modulus assumption. Every nonzero modulus has a unique monic associate.",
+      "nonvacuity": "The variable itself is a monic nonunit over any finite field. The pinned example supplies a monic nonunit of degree six over the field of two elements.",
+      "quantifiers": "The field and its finite-field structure come before the arbitrary modulus and all divisor-set variables. The modulus is bound once for each such comparison.",
+      "scope_and_credit": "This is the finite polynomial-ring setting of the authors' Remark 5.14 with the nonunit and finite-quotient conventions from their Definition 1.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero and one residues are different for a nonunit modulus. The class of zero has the zero polynomial as its remainder.",
+      "clause": "quotient-vertices",
+      "conclusion": "The quotient class itself is the vertex. Taking a remainder is a way to evaluate adjacency on the quotient.",
+      "definitions": "The ideal spanned by the singleton containing the modulus is its principal ideal, so Residue is the quotient ring given in Definition 1.1.",
+      "dependencies": "The equality of quotient classes is equivalent to divisibility of the difference by the modulus. Monic division gives unique remainders for these classes.",
+      "hypotheses": "The field and monic modulus support the degree-restricted remainder representation. Finiteness of the field makes that representation finite.",
+      "nonvacuity": "For a monic degree-six modulus over the field of two elements, the six binary remainder coefficients give sixty-four vertices.",
+      "quantifiers": "Once the field and the modulus are chosen, each eligible divisor set gives a graph on the same full set of residue classes.",
+      "scope_and_credit": "The vertex domain reproduces Definition 1.1 for the fixed polynomial modulus specified by Remark 5.14.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Negating the difference preserves the normalized gcd and gives symmetry. A zero difference gives the monic modulus itself and hence no loop.",
+      "clause": "normalized-gcd-adjacency",
+      "conclusion": "A representative difference and its remainder have the same common divisors with the modulus. Normalization turns mutual divisibility of their gcds into equality, so the two adjacency tests agree.",
+      "definitions": "The adjacency test uses the normalized gcd of the difference class's monic-division remainder and the modulus. Nonzero normalized polynomials over the field are monic.",
+      "dependencies": "The normalized gcd instance, remEquiv, and residueGcd_mk supply exactly the representative-independence argument. Together with quotient subtraction they apply the paper's test.",
+      "hypotheses": "The modulus is monic and hence nonzero. Both set-membership tests are on the unique monic representatives of divisors, and the full modulus is excluded.",
+      "nonvacuity": "If the divisor set contains one, the vertices represented by one and zero are adjacent because their difference has normalized gcd one with the modulus.",
+      "quantifiers": "The adjacency definition applies to every pair of vertices, with all representatives of each vertex yielding the same predicate.",
+      "scope_and_credit": "This is the adjacency criterion of Definition 1.1 expressed with the monic representatives of Definition 2.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated copies of one factor do not trigger a comparison with itself, so prime-power moduli and mixed moduli with repeated factors stay in scope.",
+      "clause": "distinct-irreducible-degrees",
+      "conclusion": "Degree is injective on the distinct monic irreducible divisors. There is no restriction on the degrees of arbitrary products of these factors.",
+      "definitions": "Two monic associates are equal, so inequality identifies distinct factors up to units. The natural degree equals the ordinary degree on the nonzero irreducible factors.",
+      "dependencies": "Irreducibility, polynomial divisibility and natural degree express the condition without choosing a factorization or introducing an ordering on the factors.",
+      "hypotheses": "The monic, irreducible and divisibility hypotheses are stated for each polynomial separately. The inequality precedes the required inequality of degrees.",
+      "nonvacuity": "The pinned proof enumerates the three monic irreducible divisors of its modulus and proves that their degrees are one, two and three.",
+      "quantifiers": "Every pair of polynomials over the chosen field is tested conditionally on both being monic irreducible divisors of the modulus and on their inequality.",
+      "scope_and_credit": "This is the additional assumption asked about in Remark 5.14, read with the paper's convention on associates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set satisfies containment. The unit divisor one is allowed. There is no minimum cardinality and no requirement that the sets be disjoint.",
+      "clause": "monic-divisor-subsets",
+      "conclusion": "The graph comparison ranges over all eligible pairs of subsets of the same monic divisor set.",
+      "definitions": "The ambient divisor set consists exactly of polynomials that are monic and divide the modulus. This implements the monic Div convention of Definition 2.2.",
+      "dependencies": "Set inclusion checks each member and polynomial divisibility checks the shared modulus. Neither an enumeration nor a finset conversion is needed in the target.",
+      "hypotheses": "Every member of either chosen set must satisfy both predicates. There are separate premises excluding the modulus and requiring the sets to differ.",
+      "nonvacuity": "In the pinned instance, the first set contains one, the linear and quadratic factors and their product. The second contains one, those two factors, the cubic and its products with each of those two factors.",
+      "quantifiers": "Both sets of polynomials are universally quantified after the common field, modulus and degree condition. Each set has its own containment hypothesis.",
+      "scope_and_credit": "Using monic divisors retains one representative per associate class, as used for the paper's polynomial gcd-graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exclusion also makes both subsets proper in the ambient divisor set. Equal sets would give isomorphic graphs by the identity bijection and are outside the antecedent.",
+      "clause": "excluded-modulus-and-distinct-sets",
+      "conclusion": "Each exclusion makes its graph loopless. Only genuinely different choices of divisor set are subject to the nonisomorphism assertion.",
+      "definitions": "The exclusion premises are nonmembership propositions. The inequality compares sets by membership, independently of any rule used to describe them.",
+      "dependencies": "The graph's looplessness proof uses the normalized gcd of zero with a monic modulus. Extensional set inequality supplies the other premise.",
+      "hypotheses": "Both sets must omit the whole modulus. Distinctness is an additional premise and does not require different cardinalities.",
+      "nonvacuity": "The pinned sets are different because the cubic belongs to the second set alone. Both omit the product of all three factors.",
+      "quantifiers": "For each eligible ordered pair of sets the target requires a modulus exclusion for each set and an extensional inequality of the two sets.",
+      "scope_and_credit": "Definition 1.1 supplies the omission of the modulus and the uniqueness question in Remark 5.14 compares distinct choices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The conclusion concerns abstract simple graphs, including disconnected ones, and puts no algebraic structure preservation requirement on the vertex bijection.",
+      "clause": "same-modulus-nonisomorphism",
+      "conclusion": "The target states the affirmative answer to the paper's question. The upstream theorem result has the negative direction and contradicts the conclusion for its explicit pair.",
+      "definitions": "A SimpleGraph isomorphism is a vertex bijection with adjacency equivalent in both directions. Nonempty asserts the existence of such an isomorphism.",
+      "dependencies": "The upstream result applies its claim to one degree-six modulus with the required premises and supplies graphIso as a witness. Its claim body matches the frozen body verbatim and the quotient, normalization and graph helpers match after accounting for the ambient noncomputable section.",
+      "hypotheses": "The same finite field, monic nonunit modulus, degree restriction, divisor eligibility, exclusions and set inequality apply to the single comparison.",
+      "nonvacuity": "The Chinese remainder theorem identifies the shared quotient with the product of the quotients by the product of the linear and quadratic factors and by the cubic. The first divisor set consists of those divisors not divisible by the cubic. The second consists of those not divisible by the product of the linear and quadratic factors. Since both polynomials divide the modulus, divisibility of a gcd by either polynomial is equivalent to divisibility of the vertex difference. Thus the first graph tests inequality in the cubic coordinate and the second in the product coordinate. Both quotients have eight residues, and the coefficient vectors of the remainders give the bijection used to swap coordinates.",
+      "quantifiers": "The negated existence applies to every pair obeying all preceding premises, with both graph terms using the same implicitly inferred modulus.",
+      "scope_and_credit": "The question is credited to Mináč, Nguyen, and Tân. The negative answer is credited to the public trureturing theorem at the cited immutable revision. https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/ArithUnits/MinacNguyenTanRemark514.lean#L411-L414",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cc2410b990672c5300a335b96c0c915176fce8e82a45c3cf902ad84efe4fd56c",
+  "repository": "lean4human/L4H-20261218-031729-C2A5-GcdGraphIsomorphismAtDistinctIrreducibleFactorDegrees",
+  "reviewer_operation": "site-review-GLKq55tM8EC4119HJx_BvaX9D5VBGUVhSHHavR6iAJA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Together the clauses account for the arbitrary finite field and monic nonunit modulus, the quotient vertices and representative-independent normalized gcd, the universal distinct-factor degree test, every admissible pair of monic divisor subsets, the omission of the shared modulus, the inequality of the sets, and the denial of an abstract graph isomorphism. This matches the affirmative formulation of Remark 5.14 using Definitions 1.1 and 2.2. The pinned theorem result refutes the universal statement with one shared modulus and a graph isomorphism meeting all premises. The two readings convey those same scopes and attribute the original question and the pinned refutation in both languages.",
+  "source_digest": "fe9a8e74b64e8a00f2160bae2292f29eec021ed09522a5e3443b0cb542c99332",
+  "target_id": "proposition"
+}
