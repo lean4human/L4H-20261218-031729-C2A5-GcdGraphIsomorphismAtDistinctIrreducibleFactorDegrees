@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every finite field \\(K\\) and every monic nonunit polynomial \\(f\\in K[X]\\)",
+      "id": "field-and-modulus",
+      "lean_fragment": "∀ (K : Type) [Field K] [Finite K] (f : K[X]) (hf : f.Monic), ¬ IsUnit f →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the graph \\(G_f(D)\\) has vertex set \\(K[X]/(f)\\).",
+      "id": "quotient-vertices",
+      "lean_fragment": "private abbrev principal {R : Type*} [CommRing R] (f : R) : Ideal R :=\n  Ideal.span {f}\n\nprivate abbrev Residue {R : Type*} [CommRing R] (f : R) :=\n  R ⧸ principal f",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The residue classes of \\(a,b\\in K[X]\\) are adjacent exactly when the monic greatest common divisor of \\(a-b\\) and \\(f\\) belongs to \\(D\\).",
+      "id": "normalized-gcd-adjacency",
+      "lean_fragment": "Adj x y := residueGcd hf (x - y) ∈ D",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "any two distinct monic irreducible divisors of \\(f\\) have different degrees.",
+      "id": "distinct-irreducible-degrees",
+      "lean_fragment": "(∀ p q : K[X], p.Monic → q.Monic → Irreducible p → Irreducible q →\n      p ∣ f → q ∣ f → p ≠ q → p.natDegree ≠ q.natDegree)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "subsets \\(D_1,D_2\\) of the monic divisors of \\(f\\)",
+      "id": "monic-divisor-subsets",
+      "lean_fragment": "∀ D₁ D₂ : Set K[X],\n      D₁ ⊆ {d | d.Monic ∧ d ∣ f} → D₂ ⊆ {d | d.Monic ∧ d ∣ f} →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For all distinct subsets \\(D_1,D_2\\) of the monic divisors of \\(f\\) with \\(f\\notin D_1\\) and \\(f\\notin D_2\\)",
+      "id": "excluded-modulus-and-distinct-sets",
+      "lean_fragment": "∀ (h₁ : f ∉ D₁) (h₂ : f ∉ D₂), D₁ ≠ D₂ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the gcd-graphs \\(G_f(D_1)\\) and \\(G_f(D_2)\\) are not isomorphic.",
+      "id": "same-modulus-nonisomorphism",
+      "lean_fragment": "¬ Nonempty (gcdGraph hf D₁ h₁ ≃g gcdGraph hf D₂ h₂)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-203d56118f5e051cc3a8a1ee605cc37f4332d8f0",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement fixes one shared monic nonunit modulus and compares every pair of distinct sets of monic divisors that omit it. It uses the monic greatest common divisor of a difference of representatives and the modulus to decide adjacency. The cited refutation gives two different divisor sets with isomorphic graphs over the field of two elements, using one modulus with irreducible factor degrees one, two, and three.",
+      "credit": "Ján Mináč, Tung T. Nguyen, and Nguyễn Duy Tân posed the question in Remark 5.14 of Isomorphic gcd-graphs over polynomial rings. Their question adapts a conjecture of So. The counterexample is documented in the cited public Lean refutation in trureturing.",
+      "motivation": "For one fixed polynomial modulus over a finite field, a chosen set of divisors determines which residue classes are adjacent. Earlier examples in the paper at a fixed modulus used two irreducible factors of the same degree. Remark 5.14 asks whether pairwise different degrees of the distinct monic irreducible factors make the divisor set recoverable from the graph up to isomorphism.",
+      "statement": "For every finite field \\(K\\) and every monic nonunit polynomial \\(f\\in K[X]\\), suppose that any two distinct monic irreducible divisors of \\(f\\) have different degrees. For all distinct subsets \\(D_1,D_2\\) of the monic divisors of \\(f\\) with \\(f\\notin D_1\\) and \\(f\\notin D_2\\), the gcd-graphs \\(G_f(D_1)\\) and \\(G_f(D_2)\\) are not isomorphic.",
+      "title": "GCD graph isomorphism at a modulus with distinct irreducible factor degrees"
+    },
+    "zh": {
+      "contribution": "形式化陈述在同一个首一且非单位的多项式模数下，比较每一对不同的首一因式集合。两个集合都排除模数本身。两个剩余类是否相邻，取决于代表元之差与模数的首一最大公因式是否属于所选集合。所引否证在二元域上用同一个模数构造了两个不同的因式集合，对应的图却同构。该模数的三个不可约因式的次数分别为一、二、三。",
+      "credit": "Ján Mináč、Tung T. Nguyen 和 Nguyễn Duy Tân 在《多项式环上的同构最大公因式图》的评注 5.14 中提出了这一问题。这个问题源于 So 的一个猜想。反例见所引 trureturing 项目公开发布的 Lean 否证。",
+      "motivation": "在有限域上固定一个多项式模数后，选定的因式集合决定哪些剩余类相邻。论文前面给出的同一模数下的同构例子用到了两个次数相同的不可约因式。评注 5.14 问的是，如果不同的首一不可约因式的次数两两不同，能否仅凭图的同构类型确定所选的因式集合。",
+      "statement": "对任意有限域 \\(K\\) 和任意首一非单位多项式 \\(f\\in K[X]\\)，假设 \\(f\\) 的任意两个不同的首一不可约因子的次数均不相同。对 \\(f\\) 的所有首一因子所成集合的任意两个不同子集 \\(D_1,D_2\\)，若 \\(f\\notin D_1\\) 且 \\(f\\notin D_2\\)，则最大公因式图 \\(G_f(D_1)\\) 与 \\(G_f(D_2)\\) 不同构。",
+      "title": "不可约因子次数两两不同的模多项式下的最大公因式图同构问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261218-031729-C2A5-GcdGraphIsomorphismAtDistinctIrreducibleFactorDegrees",
+  "review_scope": {
+    "boundary_cases": "Zero is excluded by monicity and the constant monic polynomial one by the nonunit hypothesis. A modulus with one distinct irreducible factor satisfies the degree condition vacuously even if that factor repeats. The empty divisor set is allowed, one may be included, and taking all monic divisors except the modulus gives the complete simple graph. At a self-pair the normalized gcd is the modulus, which both sets omit.",
+    "correspondence": {
+      "conclusion": "Both graph terms use the very same modulus and monicity proof. The negated existence of a SimpleGraph isomorphism says that an adjacency-preserving and adjacency-reflecting bijection of the two vertex sets is impossible under the stated assumptions.",
+      "correspondence": "The target and the frozen prose express the same universal assertion about graph isomorphism. The paper uses one fixed modulus in each comparison, with the field and modulus arbitrary across comparisons. The opening integer discussion and the adjacent different-modulus examples provide context for the question.",
+      "definitions": "The vertices are classes modulo the principal ideal generated by the modulus. The target takes the monic remainder of a class and uses a normalized polynomial gcd. Changing a representative by a multiple of the modulus leaves all common divisors unchanged. The normalized gcd is nonzero and monic because it divides the nonzero monic modulus. Monic representatives turn associate-class membership into literal polynomial membership.",
+      "hypotheses": "The target quantifies over every finite field and every monic nonunit polynomial over it. Within that scope it compares the degrees of any two distinct monic irreducible divisors and takes every pair of unequal subsets of monic divisors omitting the full modulus. The degree condition applies to the distinct factors and permits multiplicities.",
+      "reviewer": "site-review-GLKq55tM8EC4119HJx_BvaX9D5VBGUVhSHHavR6iAJA",
+      "scope": "This static review covers C2A5 revision 1 at source commit 203d56118f5e051cc3a8a1ee605cc37f4332d8f0, with Target.lean SHA-256 b34fabdb634b6b12b90782ba79430fca94a89faaa7a9e88ad0336c07a4274da5. The English and Simplified Chinese readings keep the same fixed-modulus scope and distinguish the authors' question from the later negative answer. The frozen README contains the problem-specific statement in English. The Chinese reading is a proposed rendering.",
+      "source_statement": "Remark 5.14 on page 21 of arXiv version 2411.01768v2 asks whether So's uniqueness conjecture holds within the family at one fixed polynomial modulus when distinct irreducible factors have different degrees. The frozen README spells out the affirmative assertion whose truth the paper asks about. Definition 1.1 gives the graph conventions and Definition 2.2 specifies monic divisors. https://arxiv.org/pdf/2411.01768v2#page=21"
+    },
+    "dependencies": "The normalized gcd construction, quotient by a principal ideal, and SimpleGraph isomorphism in the frozen target come from Mathlib. The supplied upstream file has a textually identical claim body and matching gcd and quotient definitions. At the cited revision, lines 411 through 414 give the negation of that claim by applying the alleged universal statement to the explicit example and its graph isomorphism. The result and its proof were inspected statically. https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/ArithUnits/MinacNguyenTanRemark514.lean#L411-L414",
+    "domains": "The coefficient field ranges over finite fields, equivalently fields of prime-power order up to isomorphism. Every finite field admits a copy on a finite type in the universe of the Lean quantifier. A monic nonunit has positive degree. Its quotient is finite because each residue has a unique remainder of degree below that of the modulus. The divisor sets range over arbitrary subsets subject to the shared divisor, exclusion and inequality premises.",
+    "nonvacuity": "Over the field of two elements, the pinned example uses the product of the variable, the monic quadratic with all three coefficients one, and the monic cubic with cubic, linear and constant coefficients one. The quadratic and cubic have no roots in this field and hence are irreducible. The three factors have degrees one, two and three. The two sets both omit the modulus and differ on the cubic divisor. Their graphs are isomorphic because each compares inequality in one of two quotient coordinates, each of size eight.",
+    "preparer": "site-publication-203d56118f5e051cc3a8a1ee605cc37f4332d8f0",
+    "reviewer": "site-review-GLKq55tM8EC4119HJx_BvaX9D5VBGUVhSHHavR6iAJA",
+    "source_sha256": "fe9a8e74b64e8a00f2160bae2292f29eec021ed09522a5e3443b0cb542c99332",
+    "target_digest": "b34fabdb634b6b12b90782ba79430fca94a89faaa7a9e88ad0336c07a4274da5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ján Mináč",
+      "Tung T. Nguyen",
+      "Nguyễn Duy Tân"
+    ],
+    "locator": "Remark 5.14, p. 21",
+    "path": "README.md",
+    "prior_credit": "At commit f756fd7a6fd9869b09ad875b9114a42b6a8d663d, the public Lean theorem D5.S3.ArithUnits.MinacNguyenTanRemark514.result refutes the full assertion. It gives distinct divisor sets with isomorphic graphs for one squarefree modulus over the field with two elements. The three irreducible factors have degrees one, two, and three.\n\n提交 f756fd7a6fd9869b09ad875b9114a42b6a8d663d 中的公开 Lean 定理 D5.S3.ArithUnits.MinacNguyenTanRemark514.result 反驳了完整命题。反例在二元域上取同一个无平方因子的模多项式，其三个不可约因子的次数分别为一、二和三。两个不同的因子集给出的图同构。",
+    "revision": "203d56118f5e051cc3a8a1ee605cc37f4332d8f0",
+    "sha256": "fe9a8e74b64e8a00f2160bae2292f29eec021ed09522a5e3443b0cb542c99332"
+  },
+  "source_digest": "fe9a8e74b64e8a00f2160bae2292f29eec021ed09522a5e3443b0cb542c99332",
+  "sources": {
+    "README.md": {
+      "sha256": "fe9a8e74b64e8a00f2160bae2292f29eec021ed09522a5e3443b0cb542c99332"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial\nopen scoped Ideal\n\nprivate noncomputable local instance {K : Type*} [Field K] : NormalizationMonoid K := by\n  classical\n  infer_instance\n\nprivate noncomputable local instance {K : Type*} [Field K] : NormalizedGCDMonoid K[X] := by\n  classical\n  exact normalizedGCDMonoidOfExistsGCD fun p q =>\n    ⟨EuclideanDomain.gcd p q, fun d =>\n      ⟨fun h => EuclideanDomain.dvd_gcd h.1 h.2,\n        fun h => ⟨h.trans (EuclideanDomain.gcd_dvd_left _ _),\n          h.trans (EuclideanDomain.gcd_dvd_right _ _)⟩⟩⟩\n\nprivate abbrev principal {R : Type*} [CommRing R] (f : R) : Ideal R :=\n  Ideal.span {f}\n\nprivate abbrev Residue {R : Type*} [CommRing R] (f : R) :=\n  R ⧸ principal f\n\nprivate theorem mk_eq_iff_dvd {R : Type*} [CommRing R] {f a b : R} :\n    Ideal.Quotient.mk (principal f) a = Ideal.Quotient.mk (principal f) b ↔ f ∣ a - b :=\n  Ideal.Quotient.eq.trans Ideal.mem_span_singleton\n\nprivate noncomputable def remEquiv {K : Type*} [Field K] {f : K[X]} (hf : f.Monic) :\n    Residue f ≃ {r : K[X] // r.degree < f.degree} where\n  toFun := Quotient.lift\n    (fun a => ⟨a %ₘ f, degree_modByMonic_lt _ hf⟩)\n    (fun _ _ h => Subtype.ext (modByMonic_eq_of_dvd_sub hf\n      (mk_eq_iff_dvd.mp (Quotient.sound h))))\n  invFun r := Ideal.Quotient.mk _ r.val\n  left_inv := fun a => Quotient.inductionOn' a (fun p =>\n    mk_eq_iff_dvd.mpr (dvd_modByMonic_sub p f))\n  right_inv r := Subtype.ext ((modByMonic_eq_self_iff hf).mpr r.property)\n\nprivate noncomputable def residueGcd {K : Type*} [Field K] {f : K[X]} (hf : f.Monic)\n    (x : Residue f) : K[X] :=\n  GCDMonoid.gcd ((remEquiv hf x).val) f\n\nprivate theorem residueGcd_mk {K : Type*} [Field K] {f : K[X]} (hf : f.Monic)\n    (a : K[X]) : residueGcd hf (Ideal.Quotient.mk _ a) = GCDMonoid.gcd a f := by\n  change GCDMonoid.gcd (a %ₘ f) f = GCDMonoid.gcd a f\n  apply dvd_antisymm_of_normalize_eq (normalize_gcd _ _) (normalize_gcd _ _)\n  · apply dvd_gcd _ (gcd_dvd_right _ _)\n    have h := dvd_sub (gcd_dvd_left (a %ₘ f) f)\n      ((gcd_dvd_right (a %ₘ f) f).trans (dvd_modByMonic_sub a f))\n    simpa using h\n  · apply dvd_gcd _ (gcd_dvd_right _ _)\n    -- A common divisor of a and f also divides the remainder.\n    rw [modByMonic_eq_sub_mul_div]\n    exact dvd_sub (gcd_dvd_left _ _) ((gcd_dvd_right _ _).mul_right _)\n\nprivate noncomputable def gcdGraph {K : Type*} [Field K] {f : K[X]} (hf : f.Monic)\n    (D : Set K[X]) (hD : f ∉ D) : SimpleGraph (Residue f) where\n  Adj x y := residueGcd hf (x - y) ∈ D\n  symm := by\n    constructor\n    intro x y\n    induction x using Quotient.inductionOn' with | h a =>\n    induction y using Quotient.inductionOn' with | h b =>\n    change residueGcd hf (Ideal.Quotient.mk _ a - Ideal.Quotient.mk _ b) ∈ D →\n      residueGcd hf (Ideal.Quotient.mk _ b - Ideal.Quotient.mk _ a) ∈ D\n    rw [← map_sub, ← map_sub, residueGcd_mk, residueGcd_mk,\n      ← neg_sub a b, neg_gcd]\n    exact id\n  loopless := by\n    constructor\n    intro x\n    rw [sub_self, ← map_zero (Ideal.Quotient.mk (principal f)), residueGcd_mk,\n      gcd_zero_left, hf.normalize_eq_self]\n    exact hD\n\n/-- The assertion in Remark 5.14. Monic representatives encode divisors up to associates. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (K : Type) [Field K] [Finite K] (f : K[X]) (hf : f.Monic), ¬ IsUnit f →\n    (∀ p q : K[X], p.Monic → q.Monic → Irreducible p → Irreducible q →\n      p ∣ f → q ∣ f → p ≠ q → p.natDegree ≠ q.natDegree) →\n    ∀ D₁ D₂ : Set K[X],\n      D₁ ⊆ {d | d.Monic ∧ d ∣ f} → D₂ ⊆ {d | d.Monic ∧ d ∣ f} →\n      ∀ (h₁ : f ∉ D₁) (h₂ : f ∉ D₂), D₁ ≠ D₂ →\n        ¬ Nonempty (gcdGraph hf D₁ h₁ ≃g gcdGraph hf D₂ h₂)\n",
+    "state": "preparing",
+    "target_digest": "b34fabdb634b6b12b90782ba79430fca94a89faaa7a9e88ad0336c07a4274da5"
+  },
+  "target_id": "proposition"
+}
