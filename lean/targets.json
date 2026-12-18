@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261218-031729-C2A5-GcdGraphIsomorphismAtDistinctIrreducibleFactorDegrees",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "b34fabdb634b6b12b90782ba79430fca94a89faaa7a9e88ad0336c07a4274da5",
+      "source": {
+        "revision": "203d56118f5e051cc3a8a1ee605cc37f4332d8f0",
+        "path": "README.md",
+        "sha256": "fe9a8e74b64e8a00f2160bae2292f29eec021ed09522a5e3443b0cb542c99332",
+        "authors": [
+          "Ján Mináč",
+          "Tung T. Nguyen",
+          "Nguyễn Duy Tân"
+        ],
+        "locator": "Remark 5.14, p. 21",
+        "prior_credit": "At commit f756fd7a6fd9869b09ad875b9114a42b6a8d663d, the public Lean theorem D5.S3.ArithUnits.MinacNguyenTanRemark514.result refutes the full assertion. It gives distinct divisor sets with isomorphic graphs for one squarefree modulus over the field with two elements. The three irreducible factors have degrees one, two, and three.\n\n提交 f756fd7a6fd9869b09ad875b9114a42b6a8d663d 中的公开 Lean 定理 D5.S3.ArithUnits.MinacNguyenTanRemark514.result 反驳了完整命题。反例在二元域上取同一个无平方因子的模多项式，其三个不可约因子的次数分别为一、二和三。两个不同的因子集给出的图同构。"
+      },
+      "reading": {
+        "en": {
+          "statement": "For every finite field \\(K\\) and every monic nonunit polynomial \\(f\\in K[X]\\), suppose that any two distinct monic irreducible divisors of \\(f\\) have different degrees. For all distinct subsets \\(D_1,D_2\\) of the monic divisors of \\(f\\) with \\(f\\notin D_1\\) and \\(f\\notin D_2\\), the gcd-graphs \\(G_f(D_1)\\) and \\(G_f(D_2)\\) are not isomorphic.",
+          "title": "GCD graph isomorphism at a modulus with distinct irreducible factor degrees",
+          "value": "The exact statement records the polynomial-ring version of So’s isomorphism question with the extra condition on irreducible factor degrees. It gives a common proposition for the paper’s question and the prior refutation."
+        },
+        "zh": {
+          "statement": "对任意有限域 \\(K\\) 和任意首一非单位多项式 \\(f\\in K[X]\\)，假设 \\(f\\) 的任意两个不同的首一不可约因子的次数均不相同。对 \\(f\\) 的所有首一因子所成集合的任意两个不同子集 \\(D_1,D_2\\)，若 \\(f\\notin D_1\\) 且 \\(f\\notin D_2\\)，则最大公因式图 \\(G_f(D_1)\\) 与 \\(G_f(D_2)\\) 不同构。",
+          "title": "不可约因子次数两两不同的模多项式下的最大公因式图同构问题",
+          "value": "这一精确表述记录了 So 的同构问题在多项式环上的版本，并纳入了对不可约因子次数的附加条件。论文中的问题与已有反例因此可以针对同一个命题进行比较。"
+        }
+      }
+    }
+  }
 }
